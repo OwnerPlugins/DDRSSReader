@@ -659,14 +659,18 @@ class MojRSS(Screen):
                     title = one_line(decodeHtml(raw_title)) or 'No title'
                     pubdate = one_line(decodeHtml(raw_date)) or 'No date'
 
-                    # cerca l'immagine nell'HTML originale, prima di togliere i tag
+                    # cerca l'immagine nell'HTML originale, prima di togliere i
+                    # tag
                     img = 'nessuna'
                     img_match = re.search(
                         r'src=["\']([^"\']+)["\']', raw_desc or '', re.I)
                     if img_match:
                         img = img_match.group(1)
 
-                    desc = re.sub(r'(?i)<br\s*/?>|</(p|div|blockquote|li)>', ' ', raw_desc or '')
+                    desc = re.sub(
+                        r'(?i)<br\s*/?>|</(p|div|blockquote|li)>',
+                        ' ',
+                        raw_desc or '')
                     desc = one_line(decodeHtml(desc))
 
                     fp1.write(f'{title}<DD>{pubdate}<DD>{desc}<DD>{img}\n')
