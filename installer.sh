@@ -1,7 +1,7 @@
 #!/bin/bash
 ## setup command=wget -q --no-check-certificate https://raw.githubusercontent.com/Belfagor2005/DDRSSReader/main/installer.sh -O - | /bin/sh
 
-version='1.1'
+version='1.2'
 changelog='Fixed Linuxsat rss feeds'
 
 TMPPATH=/tmp/DDRSSReader-install

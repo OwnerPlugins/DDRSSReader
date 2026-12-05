@@ -613,40 +613,61 @@ class MojRSS(Screen):
                 'slash': 'http://purl.org/rss/1.0/modules/slash/'
             }
 
-            channel = root.find('channel')
-            if channel is None:
-                channel = root
+            def one_line(text):
+                # /tmp/lirss is one item per line, fields split by <DD>
+                text = re.sub(r'\s+', ' ', text or '')
+                return text.replace('<DD>', ' ').strip()
 
-            feed_title = channel.findtext('title', 'RSS Feed')
-            feed_title = decodeHtml(feed_title)
+            def first_text(elem, paths):
+                for path in paths:
+                    found = elem.find(path, ns)
+                    if found is not None and found.text and found.text.strip():
+                        return found.text
+                return ''
+
+            entries = []  # (title, date, raw_html)
+            is_atom = root.tag == '{%s}feed' % ns['atom']
+
+            if is_atom:
+                # Atom feed (es. phpBB app.php/feed)
+                feed_title = first_text(root, ['atom:title']) or ''
+                if not feed_title.strip():
+                    feed_title = url.split('//')[-1].split('/')[0]
+                for entry in root.findall('atom:entry', ns):
+                    entries.append((
+                        first_text(entry, ['atom:title']),
+                        first_text(entry, ['atom:published', 'atom:updated']),
+                        first_text(entry, ['atom:content', 'atom:summary'])))
+            else:
+                # RSS 2.0 / 0.9x
+                channel = root.find('channel')
+                if channel is None:
+                    channel = root
+                feed_title = channel.findtext('title', 'RSS Feed')
+                for item in channel.findall('item'):
+                    entries.append((
+                        first_text(item, ['title']),
+                        first_text(item, ['pubDate', 'dc:date']),
+                        first_text(item, ['content:encoded', 'description'])))
+
+            feed_title = one_line(decodeHtml(feed_title)) or 'RSS Feed'
 
             with open(TMP_LIRSS_FILE, 'w', encoding='utf-8') as fp1:
                 fp1.write(f'0<DD>UTF-8<DD>{feed_title}<DD>nessuno\n')
 
-                for item in channel.findall('item'):
-                    title_elem = item.find('title')
-                    title = decodeHtml(
-                        title_elem.text) if title_elem is not None and title_elem.text else 'No title'
+                for raw_title, raw_date, raw_desc in entries:
+                    title = one_line(decodeHtml(raw_title)) or 'No title'
+                    pubdate = one_line(decodeHtml(raw_date)) or 'No date'
 
-                    pubdate_elem = item.find('pubDate')
-                    pubdate = decodeHtml(
-                        pubdate_elem.text) if pubdate_elem is not None and pubdate_elem.text else 'No date'
-
-                    desc = ''
-                    content_elem = item.find('content:encoded', ns)
-                    if content_elem is not None and content_elem.text:
-                        desc = decodeHtml(content_elem.text)
-                    else:
-                        desc_elem = item.find('description')
-                        if desc_elem is not None and desc_elem.text:
-                            desc = decodeHtml(desc_elem.text)
-
+                    # cerca l'immagine nell'HTML originale, prima di togliere i tag
                     img = 'nessuna'
-                    if desc:
-                        img_match = re.search(
-                            r'src=["\']([^"\']+)["\']', desc, re.I)
-                        if img_match:
-                            img = img_match.group(1)
+                    img_match = re.search(
+                        r'src=["\']([^"\']+)["\']', raw_desc or '', re.I)
+                    if img_match:
+                        img = img_match.group(1)
+
+                    desc = re.sub(r'(?i)<br\s*/?>|</(p|div|blockquote|li)>', ' ', raw_desc or '')
+                    desc = one_line(decodeHtml(desc))
 
                     fp1.write(f'{title}<DD>{pubdate}<DD>{desc}<DD>{img}\n')
 
