@@ -508,7 +508,10 @@ class MojRSS(Screen):
             with open(DEFAULT_FEEDS_XML, 'r', encoding='utf-8', errors='ignore') as fp:
                 content = fp.read()
             seen = set()
-            for block in re.findall(r'<feed>(.*?)</feed>', content, re.I | re.S):
+            for block in re.findall(
+                r'<feed>(.*?)</feed>',
+                content,
+                    re.I | re.S):
                 n = re.search(r'<name>(.*?)</name>', block, re.I | re.S)
                 u = re.search(r'<url>(.*?)</url>', block, re.I | re.S)
                 if not n or not u:
@@ -693,14 +696,18 @@ class MojRSS(Screen):
                     title = one_line(decodeHtml(raw_title)) or 'No title'
                     pubdate = one_line(decodeHtml(raw_date)) or 'No date'
 
-                    # cerca l'immagine nell'HTML originale, prima di togliere i tag
+                    # cerca l'immagine nell'HTML originale, prima di togliere i
+                    # tag
                     img = 'nessuna'
                     img_match = re.search(
                         r'src=["\']([^"\']+)["\']', raw_desc or '', re.I)
                     if img_match:
                         img = img_match.group(1)
 
-                    desc = re.sub(r'(?i)<br\s*/?>|</(p|div|blockquote|li)>', ' ', raw_desc or '')
+                    desc = re.sub(
+                        r'(?i)<br\s*/?>|</(p|div|blockquote|li)>',
+                        ' ',
+                        raw_desc or '')
                     desc = one_line(decodeHtml(desc))
 
                     fp1.write(f'{title}<DD>{pubdate}<DD>{desc}<DD>{img}\n')
