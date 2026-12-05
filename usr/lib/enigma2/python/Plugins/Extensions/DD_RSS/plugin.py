@@ -31,7 +31,6 @@ import ssl
 import json
 import html
 import re
-import subprocess
 import threading
 from collections import deque
 from datetime import datetime
@@ -97,6 +96,7 @@ FEEDS_FILE = '/var/ddRSS/feeds'
 TMP_RSS_FILE = '/tmp/rsstr'
 TMP_LIRSS_FILE = '/tmp/lirss'
 TMP_FEEDS_XML = '/tmp/feeds.xml'
+DEFAULT_FEEDS_XML = os.path.join(os.path.dirname(__file__), 'feeds.xml')
 
 
 def decodeHtml(text):
@@ -486,21 +486,54 @@ class MojRSS(Screen):
         self.rsslist = []
         if os.path.exists(FEEDS_FILE):
             try:
-                with open(FEEDS_FILE, 'r') as fp:
+                with open(FEEDS_FILE, 'r', encoding='utf-8', errors='ignore') as fp:
                     for line in fp:
                         line = line.strip()
                         if line and ':' in line:
                             name, url = line.split(':', 1)
-                            self.ime.append(name.strip())
-                            self.put.append(url.strip())
-                            self.rsslist.append(
-                                f"*** {name.strip()} ***".center(90))
+                            if name.strip() and url.strip():
+                                self.ime.append(name.strip())
+                                self.put.append(url.strip())
             except Exception as e:
                 print('Error reading feeds:', e)
+        if not self.ime:
+            # /var/ddRSS/feeds missing or empty: start from the bundled list
+            self.load_default_feeds()
+        self.build_list()
+
+    def load_default_feeds(self):
+        if not os.path.exists(DEFAULT_FEEDS_XML):
+            return
+        try:
+            with open(DEFAULT_FEEDS_XML, 'r', encoding='utf-8', errors='ignore') as fp:
+                content = fp.read()
+            seen = set()
+            for block in re.findall(r'<feed>(.*?)</feed>', content, re.I | re.S):
+                n = re.search(r'<name>(.*?)</name>', block, re.I | re.S)
+                u = re.search(r'<url>(.*?)</url>', block, re.I | re.S)
+                if not n or not u:
+                    continue
+                name = html.unescape(n.group(1)).strip()
+                url = html.unescape(u.group(1)).strip()
+                key = url.lower().split('://', 1)[-1].rstrip('/')
+                if name and url and key not in seen:
+                    seen.add(key)
+                    self.ime.append(name)
+                    self.put.append(url)
+            if self.ime:
+                self.save_feeds()
+                print('[RSS] Loaded %d default feeds from %s' %
+                      (len(self.ime), DEFAULT_FEEDS_XML))
+        except Exception as e:
+            print('Error reading default feeds:', e)
+
+    def build_list(self):
+        self.rsslist = [
+            "*** {} ***".format(name).center(90) for name in self.ime]
 
     def save_feeds(self):
         ensure_dir(FEEDS_FILE)
-        with open(FEEDS_FILE, 'w') as fp:
+        with open(FEEDS_FILE, 'w', encoding='utf-8') as fp:
             for name, url in zip(self.ime, self.put):
                 fp.write(f"{name}:{url}\n")
 
@@ -509,7 +542,8 @@ class MojRSS(Screen):
         if selindex is not None and 0 <= selindex < len(self.ime):
             del self.ime[selindex]
             del self.put[selindex]
-            self.load_feeds()
+            self.save_feeds()
+            self.build_list()
             self.showMenu()
 
     def yellow(self):
@@ -659,18 +693,14 @@ class MojRSS(Screen):
                     title = one_line(decodeHtml(raw_title)) or 'No title'
                     pubdate = one_line(decodeHtml(raw_date)) or 'No date'
 
-                    # cerca l'immagine nell'HTML originale, prima di togliere i
-                    # tag
+                    # cerca l'immagine nell'HTML originale, prima di togliere i tag
                     img = 'nessuna'
                     img_match = re.search(
                         r'src=["\']([^"\']+)["\']', raw_desc or '', re.I)
                     if img_match:
                         img = img_match.group(1)
 
-                    desc = re.sub(
-                        r'(?i)<br\s*/?>|</(p|div|blockquote|li)>',
-                        ' ',
-                        raw_desc or '')
+                    desc = re.sub(r'(?i)<br\s*/?>|</(p|div|blockquote|li)>', ' ', raw_desc or '')
                     desc = one_line(decodeHtml(desc))
 
                     fp1.write(f'{title}<DD>{pubdate}<DD>{desc}<DD>{img}\n')
