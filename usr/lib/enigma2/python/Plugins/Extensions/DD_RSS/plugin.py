@@ -141,7 +141,7 @@ class UnesiPod(Screen):
             self.skin = '''
                 <screen name="UnesiPod" position="center,center" size="1280,720" title="RSS FEED" flags="wfNoBorder">
                     <widget name="info" position="645,25" zPosition="4" size="580,26" font="Regular;23" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
-                    <ePixmap position="center,center" size="1280,720" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="1280,720" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_1280x720_opaque.png" scale="1" transparent="1" alphatest="off" />
                     <widget name="liste" itemHeight="36" font="Regular; 24" position="613,80" size="620,513" zPosition="2" transparent="1" />
                     <widget name="opisi" font="Regular; 22" position="40,494" size="515,187" zPosition="2" transparent="1" />
                     <widget source="key_red" render="Label" position="639,679" size="166,30" zPosition="4" font="Regular; 18" valign="center" halign="center" backgroundColor="#050c101b" transparent="1" foregroundColor="white" />
@@ -157,7 +157,7 @@ class UnesiPod(Screen):
             self.skin = '''
                 <screen name="UnesiPod" position="center,center" size="2560,1440" title="RSS FEED" flags="wfNoBorder">
                     <widget name="info" position="1290,50" zPosition="4" size="1160,53" font="Regular;47" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
-                    <ePixmap position="center,center" size="2560,1440" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="2560,1440" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_2560x1440_opaque.jpg" scale="1" transparent="1" alphatest="off" />
                     <widget name="liste" itemHeight="73" font="Regular; 48" position="1227,160" size="1240,1027" zPosition="2" transparent="1" />
                     <widget name="opisi" font="Regular; 45" position="81,989" size="1031,375" zPosition="2" transparent="1" />
                     <widget source="key_red" render="Label" position="1279,1359" size="333,60" zPosition="4" font="Regular; 37" valign="center" halign="center" backgroundColor="#050c101b" transparent="1" foregroundColor="white" />
@@ -174,7 +174,7 @@ class UnesiPod(Screen):
             self.skin = '''
                 <screen name="UnesiPod" position="center,center" size="1920,1080" title="RSS FEED" flags="wfNoBorder">
                     <widget name="info" position="968,38" zPosition="4" size="870,40" font="Regular;35" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
-                    <ePixmap position="center,center" size="1920,1080" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="1920,1080" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_opaque.jpg" scale="1" transparent="1" alphatest="off" />
                     <widget name="liste" itemHeight="55" font="Regular; 36" position="920,120" size="930,770" zPosition="2" transparent="1" />
                     <widget name="opisi" font="Regular; 34" position="61,742" size="773,281" zPosition="2" transparent="1" />
                     <widget source="key_red" render="Label" position="959,1019" size="250,45" zPosition="4" font="Regular; 28" valign="center" halign="center" backgroundColor="#050c101b" transparent="1" foregroundColor="white" />
@@ -400,7 +400,7 @@ class MojRSS(Screen):
                 <screen name="MojRSS" position="center,center" size="1280,720" title="RSS FEED" flags="wfNoBorder">
                     <widget name="info" position="645,25" zPosition="4" size="580,26" font="Regular;23" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
                     <ePixmap position="125,61" size="333,5" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/slider_fhd.png" scale="1" alphatest="blend" />
-                    <ePixmap position="center,center" size="1280,720" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="1280,720" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_1280x720_opaque.png" scale="1" transparent="1" alphatest="off" />
                     <widget name="rsslist" itemHeight="36" font="Regular; 24" position="613,80" size="620,513" scrollbarMode="showOnDemand" zPosition="2" transparent="1" />
                     <widget name="opisi" font="Regular; 22" position="40,494" size="515,187" zPosition="2" transparent="1" />
                     <widget source="key_red" render="Label" position="639,679" size="166,30" zPosition="4" font="Regular; 18" valign="center" halign="center" backgroundColor="#050c101b" transparent="1" foregroundColor="white" />
@@ -417,7 +417,7 @@ class MojRSS(Screen):
                 <screen name="MojRSS" position="center,center" size="2560,1440" title="RSS FEED" flags="wfNoBorder">
                     <widget name="info" position="1290,50" zPosition="4" size="1160,53" font="Regular;47" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
                     <ePixmap position="250,123" size="667,11" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/slider_fhd.png" scale="1" alphatest="blend" />
-                    <ePixmap position="center,center" size="2560,1440" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="2560,1440" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_2560x1440_opaque.jpg" scale="1" transparent="1" alphatest="off" />
                     <widget name="rsslist" itemHeight="73" font="Regular; 48" position="1227,160" size="1240,1027" scrollbarMode="showOnDemand" zPosition="2" transparent="1" />
                     <widget name="opisi" font="Regular; 45" position="81,989" size="1031,375" zPosition="2" transparent="1" />
                     <widget source="key_red" render="Label" position="1279,1359" size="333,60" zPosition="4" font="Regular; 37" valign="center" halign="center" backgroundColor="#050c101b" transparent="1" foregroundColor="white" />
@@ -435,7 +435,7 @@ class MojRSS(Screen):
                 <screen name="MojRSS" position="center,center" size="1920,1080" title="RSS FEED" flags="wfNoBorder">
                     <widget name="info" position="968,38" zPosition="4" size="870,40" font="Regular;35" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
                     <ePixmap position="188,92" size="500,8" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/slider_fhd.png" scale="1" alphatest="blend" />
-                    <ePixmap position="center,center" size="1920,1080" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="1920,1080" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_opaque.jpg" scale="1" transparent="1" alphatest="off" />
                     <widget name="rsslist" itemHeight="55" font="Regular; 36" position="920,120" size="930,770" scrollbarMode="showOnDemand" zPosition="2" transparent="1" />
                     <widget name="opisi" font="Regular; 34" position="61,742" size="773,281" zPosition="2" transparent="1" />
                     <widget source="key_red" render="Label" position="959,1019" size="250,45" zPosition="4" font="Regular; 28" valign="center" halign="center" backgroundColor="#050c101b" transparent="1" foregroundColor="white" />
@@ -749,7 +749,7 @@ class PregledRSS(Screen):
                 <screen name="PregledRSS" position="center,center" size="1280,720" title="RSS FEED">
                     <widget name="info" position="645,25" zPosition="4" size="580,26" font="Regular;23" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
                     <ePixmap position="125,61" size="333,5" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/slider_fhd.png" scale="1" alphatest="blend" />
-                    <ePixmap position="center,center" size="1280,720" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="1280,720" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_1280x720_opaque.png" scale="1" transparent="1" alphatest="off" />
                     <widget name="rsspreg" itemHeight="36" font="Regular; 24" position="613,80" size="620,513" scrollbarMode="showOnDemand" zPosition="2" transparent="1" />
                     <widget name="opisi" font="Regular; 22" position="40,494" size="515,187" zPosition="2" transparent="1" />
                     <widget font="Regular; 26" halign="center" position="46,20" render="Label" size="499,46" source="global.CurrentTime" transparent="1">
@@ -762,7 +762,7 @@ class PregledRSS(Screen):
                 <screen name="PregledRSS" position="center,center" size="2560,1440" title="RSS FEED">
                     <widget name="info" position="1290,50" zPosition="2" size="1160,53" font="Regular;47" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
                     <ePixmap position="250,123" size="667,11" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/slider_fhd.png" scale="1" alphatest="blend" />
-                    <ePixmap position="center,center" size="2560,1440" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="2560,1440" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_2560x1440_opaque.jpg" scale="1" transparent="1" alphatest="off" />
                     <widget name="rsspreg" itemHeight="73" font="Regular; 45" position="1227,160" size="1240,1027" scrollbarMode="showOnDemand" zPosition="2" transparent="1" />
                     <widget name="opisi" font="Regular; 45" position="81,989" size="1031,375" zPosition="2" transparent="1" />
                     <widget font="Regular; 53" halign="center" position="92,40" render="Label" size="999,93" source="global.CurrentTime" transparent="1">
@@ -776,7 +776,7 @@ class PregledRSS(Screen):
                 <screen name="PregledRSS" position="center,center" size="1920,1080" title="RSS FEED">
                     <widget name="info" position="968,38" zPosition="2" size="870,40" font="Regular;35" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
                     <ePixmap position="188,92" size="500,8" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/slider_fhd.png" scale="1" alphatest="blend" />
-                    <ePixmap position="center,center" size="1920,1080" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="1920,1080" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_opaque.jpg" scale="1" transparent="1" alphatest="off" />
                     <widget name="rsspreg" itemHeight="55" font="Regular; 34" position="920,120" size="930,770" scrollbarMode="showOnDemand" zPosition="2" transparent="1" />
                     <widget name="opisi" font="Regular; 34" position="61,742" size="773,281" zPosition="2" transparent="1" />
                     <widget font="Regular; 40" halign="center" position="69,30" render="Label" size="749,70" source="global.CurrentTime" transparent="1">
@@ -901,7 +901,7 @@ class CijeliTekst(Screen):
                 <screen name="CijeliTekst" position="center,center" size="1280,720" title="RSS FEED">
                     <widget name="info" position="645,25" zPosition="4" size="580,26" font="Regular;23" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
                     <ePixmap position="125,61" size="333,5" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/slider_fhd.png" scale="1" alphatest="blend" />
-                    <ePixmap position="center,center" size="1280,720" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="1280,720" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_1280x720_opaque.png" scale="1" transparent="1" alphatest="off" />
                     <widget name="opisi" font="Regular; 24" position="613,80" size="620,513" zPosition="2" transparent="1" />
                     <widget font="Regular; 26" halign="center" position="46,20" render="Label" size="499,46" source="global.CurrentTime" transparent="1">
                         <convert type="ClockToText">Format:%a %d.%m. %Y | %H:%M</convert>
@@ -913,7 +913,7 @@ class CijeliTekst(Screen):
                 <screen name="CijeliTekst" position="center,center" size="2560,1440" title="RSS FEED">
                     <widget name="info" position="1290,50" zPosition="4" size="1160,53" font="Regular;47" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
                     <ePixmap position="250,123" size="667,11" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/slider_fhd.png" scale="1" alphatest="blend" />
-                    <ePixmap position="center,center" size="2560,1440" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="2560,1440" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_2560x1440_opaque.jpg" scale="1" transparent="1" alphatest="off" />
                     <widget name="opisi" font="Regular; 48" position="1227,160" size="1240,1027" zPosition="2" transparent="1" />
                     <widget font="Regular; 53" halign="center" position="92,40" render="Label" size="999,93" source="global.CurrentTime" transparent="1">
                         <convert type="ClockToText">Format:%a %d.%m. %Y | %H:%M</convert>
@@ -926,7 +926,7 @@ class CijeliTekst(Screen):
                 <screen name="CijeliTekst" position="center,center" size="1920,1080" title="RSS FEED">
                     <widget name="info" position="968,38" zPosition="4" size="870,40" font="Regular;35" backgroundColor="#050c101b" foregroundColor="white" transparent="1" valign="center" />
                     <ePixmap position="188,92" size="500,8" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/slider_fhd.png" scale="1" alphatest="blend" />
-                    <ePixmap position="center,center" size="1920,1080" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1.png" scale="1" transparent="1" alphatest="blend" />
+                    <ePixmap position="center,center" size="1920,1080" zPosition="-1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DD_RSS/images/RSS_FEED+1_opaque.jpg" scale="1" transparent="1" alphatest="off" />
                     <widget name="opisi" font="Regular; 36" position="920,120" size="930,770" zPosition="2" transparent="1" />
                     <widget font="Regular; 40" halign="center" position="69,30" render="Label" size="749,70" source="global.CurrentTime" transparent="1">
                         <convert type="ClockToText">Format:%a %d.%m. %Y | %H:%M</convert>

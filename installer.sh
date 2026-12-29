@@ -1,8 +1,8 @@
 #!/bin/bash
 ## setup command=wget -q --no-check-certificate https://raw.githubusercontent.com/Belfagor2005/DDRSSReader/main/installer.sh -O - | /bin/sh
 
-version='1.3'
-changelog='Fixed Corvoboys rss feeds'
+version='1.4'
+changelog='Fixed flickering on OpenPLi: opaque backgrounds already in the right size'
 
 TMPPATH=/tmp/DDRSSReader-install
 FILEPATH=/tmp/DDRSSReader-main.tar.gz
