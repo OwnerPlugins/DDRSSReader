@@ -21,7 +21,7 @@ msgid "Add"
 msgstr "Toevoegen"
 
 msgid "Close"
-msgstr "Dichtbij"
+msgstr "Sluiten"
 
 msgid "Congrats! You already have the latest version..."
 msgstr "Congratulazioni! Hai già l'ultima versione..."

@@ -71,7 +71,7 @@ msgid "Select"
 msgstr "Seleziona"
 
 msgid "Setup RSS FEED v.%s"
-msgstr "تەڭشەش RSS FEED v.% S"
+msgstr "تەڭشەش RSS FEED v.%s"
 
 msgid "Update"
 msgstr "Aggiorna"

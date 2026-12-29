@@ -72,7 +72,7 @@ msgid "Select"
 msgstr "Seleziona"
 
 msgid "Setup RSS FEED v.%s"
-msgstr "Подешавање РСС ФЕЕД в.%с"
+msgstr "Подешавање РСС ФЕЕД в.%s"
 
 msgid "Update"
 msgstr "Aggiorna"
