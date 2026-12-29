@@ -20,7 +20,7 @@ msgid "Add"
 msgstr "Aggiungere"
 
 msgid "Close"
-msgstr "Vicino"
+msgstr "Chiudi"
 
 msgid "Congrats! You already have the latest version..."
 msgstr "Congratulazioni! Hai già l'ultima versione..."

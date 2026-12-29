@@ -21,7 +21,7 @@ msgid "Add"
 msgstr "Dodać"
 
 msgid "Close"
-msgstr "Zamknąć"
+msgstr "Zamknij"
 
 msgid "Congrats! You already have the latest version..."
 msgstr "Congratulazioni! Hai già l'ultima versione..."
